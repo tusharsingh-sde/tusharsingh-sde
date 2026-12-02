@@ -4,7 +4,7 @@
     pip install fonttools
     python3 scripts/render.py
 
-Theme, structure, and typography follow the warm-paper / Tokyo Night
+Theme, structure, and typography follow the warm-paper light / GitHub Default Dark
 neobrutalist aesthetic (Space Grotesk + Space Mono, offset shadows, subtle grid).
 Fonts are subset per SVG and embedded as data URIs so GitHub's <img> proxy
 renders identically across browsers.
@@ -45,11 +45,11 @@ THEMES = {
         band="#E3E1DB", signal="#E4572E", page="#FFFFFF",
     ),
     "dark": dict(
-        paper="#1A1B26", glow="rgba(192,202,245,0.05)", grid="rgba(192,202,245,0.07)",
-        surface="#16161E", sunken="#1F2335", bar="#24283B",
-        ink="#C0CAF5", muted="#A9B1D6", subtle="#949EC8",
-        accent="#E0AF68", accent_ink="#1A1B26", border="#C0CAF5",
-        band="#292B39", signal="#E0AF68", page="#0D1117",
+        paper="#161B22", glow="rgba(230,237,243,0.04)", grid="rgba(230,237,243,0.06)",
+        surface="#0D1117", sunken="#010409", bar="#21262D",
+        ink="#E6EDF3", muted="#9198A1", subtle="#7D8590",
+        accent="#58A6FF", accent_ink="#0D1117", border="#3D444D",
+        band="#161B22", signal="#3FB950", page="#0D1117",
     ),
 }
 
