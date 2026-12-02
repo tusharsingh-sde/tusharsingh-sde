@@ -277,7 +277,8 @@ def hero(theme):
 
     x0 = 40
     loc = "MEERUT / DELHI-NCR, INDIA"
-    c.add(c.text(x0, 58, loc, size=11, weight=500, fill="muted", spacing=0.16))
+    loc_fill = "#3FB950" if theme == "dark" else "#1A7F37"
+    c.add(c.text(x0, 58, loc, size=11, weight=500, fill=loc_fill, spacing=0.16))
     lx = x0 + advance(("G", 500), loc, 11, 0.16) + 14
     c.add(f'<line x1="{lx:.1f}" y1="54" x2="460" y2="54" stroke="{t["subtle"]}" stroke-width="1"/>')
 
