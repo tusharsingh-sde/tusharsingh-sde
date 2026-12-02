@@ -187,8 +187,9 @@ class Svg:
         r = 14
         path = (f"M{x} {y + bar}V{y + r}a{r} {r} 0 0 1 {r}-{r}h{w - 2 * r}"
                 f"a{r} {r} 0 0 1 {r} {r}V{y + bar}z")
-        dots = "".join(f'<circle cx="{x + 18 + i * 15}" cy="{y + bar / 2}" r="4.2" fill="none" '
-                       f'stroke="{t["border"]}" stroke-width="1.6"/>' for i in range(3))
+        traffic = ("#FF5F56", "#FFBD2E", "#27C93F")
+        dots = "".join(f'<circle cx="{x + 18 + i * 15}" cy="{y + bar / 2}" r="4.6" fill="{traffic[i]}" '
+                       f'stroke="{t["border"]}" stroke-width="1.2"/>' for i in range(3))
         return (self.card(x, y, w, h)
                 + f'<path d="{path}" fill="{t["bar"]}" stroke="{t["border"]}" stroke-width="2"/>'
                 + dots
