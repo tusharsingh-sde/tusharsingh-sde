@@ -26,4 +26,3 @@ CSE undergrad @ MIET (AKTU) · 7+ national hackathon finals (SIH 2026 Finalist) 
 
 <br>
 
-<sub>Rendered with [scripts/render.py](scripts/render.py). Feel free to inspect, steal, or fork; layout &amp; theme inspired by [aahil-khan](https://github.com/aahil-khan/aahil-khan).</sub>

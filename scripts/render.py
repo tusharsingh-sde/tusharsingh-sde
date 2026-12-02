@@ -247,9 +247,10 @@ def frames(c, x, y, variants, spans, period, size=12, fill="ink"):
 
 # ------------------------------------------------------------------ hero
 
-HERO_HEAD = "  /\\_/\\"
-HERO_EYES = {"open": " ( o.o )", "blink": " ( -.- )", "happy": " ( ^.^ )"}
-HERO_BODY = ["  > ^ <", ' (")_(")']
+HERO_ANTENNA = "    \\   /"
+HERO_TV_TOP = "  +-------+"
+HERO_EYES = {"open": "  |  o.o  |", "blink": "  |  -.-  |", "happy": "  |  ^.^  |"}
+HERO_TV_BASE = ["  +-------+", "   __| |__"]
 
 NOW = [
     ("building", "SavageOps & TARS"),
@@ -267,7 +268,7 @@ def hero(theme):
     c = Svg(
         W, H, theme,
         "Tushar Singh, Meerut / Delhi-NCR, India. AI/ML and backend engineer building agentic AI "
-        "and backend systems that actually leave localhost. A cat sits on a now.txt window: "
+        "and backend systems that actually leave localhost. A retro TV monitor sits on a now.txt window: "
         "building SavageOps & TARS, shipping vision & RAG apps, chasing OSS & hackathons, "
         "7+ national finals, studying MIET B.Tech CSE Class of 2028.",
         still=6,
@@ -277,8 +278,7 @@ def hero(theme):
 
     x0 = 40
     loc = "MEERUT / DELHI-NCR, INDIA"
-    loc_fill = "#3FB950" if theme == "dark" else "#1A7F37"
-    c.add(c.text(x0, 58, loc, size=11, weight=500, fill=loc_fill, spacing=0.16))
+    c.add(c.text(x0, 58, loc, size=11, weight=500, fill="muted", spacing=0.16))
     lx = x0 + advance(("G", 500), loc, 11, 0.16) + 14
     c.add(f'<line x1="{lx:.1f}" y1="54" x2="460" y2="54" stroke="{t["subtle"]}" stroke-width="1"/>')
 
@@ -307,28 +307,29 @@ def hero(theme):
         c.add(c.rich(wx0 + 20, wy0 + 58 + i * lh, [(f"{label:<11}", label_colour), (value, "ink" if label else "muted")],
                      size=fs, attrs=c.win([(1.0 + i * 0.09, None)], 3)))
 
-    cs, clh = 15, 16
+    cs, clh = 14, 13
     cw = MONO * cs
     cx = wx0 + ww - 11 * cw
     base = wy0 - 4
-    rows = [HERO_HEAD, None] + HERO_BODY
+    rows = [HERO_ANTENNA, HERO_TV_TOP, None] + HERO_TV_BASE
     period = 8.0
     eyes = {
         "open": [(0, 2.5), (2.9, 5.2), (6.6, None)],
         "blink": [(2.5, 2.9)],
         "happy": [(5.2, 6.6)],
     }
+    c.rule("@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}")
     for i, row in enumerate(rows):
         y = base - (len(rows) - 1 - i) * clh
         if row is None:
             for k, v in HERO_EYES.items():
                 c.add(c.text(cx, y, v, size=cs, mono=True, attrs=c.win(eyes[k], period, True)))
+        elif i == 0:
+            ax = cx + 6.5 * cw
+            c.add(f'<g style="transform-origin:{ax:.1f}px {y:.1f}px;animation:sway 2.4s ease-in-out infinite alternate">'
+                  + c.text(cx, y, row, size=cs, mono=True) + "</g>")
         else:
             c.add(c.text(cx, y, row, size=cs, mono=True))
-    tx, ty = cx + 8 * cw, base
-    c.rule("@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}")
-    c.add(f'<g style="transform-origin:{tx:.1f}px {ty - 3}px;animation:sway 2.4s ease-in-out infinite alternate">'
-          + c.text(tx, ty, "_/", size=cs, mono=True) + "</g>")
     return c.render()
 
 
