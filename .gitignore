@@ -5,16 +5,6 @@ dist/
 build/
 out/
 
-# Environment variables & local configurations
-.env
-.env*.local
-.claude/
-.codex/
-
-# Cloned external/template repositories
-Tushar-Portfolio/profile-source/
-.git_portfolio_backup/
-
 # Logs and OS files
 *.log
 .DS_Store
